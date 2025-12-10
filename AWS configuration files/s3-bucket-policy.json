@@ -1,0 +1,25 @@
+{
+    "Version": "2008-10-17",
+    "Id": "PolicyForCloudFrontPrivateContent",
+    "Statement": [
+        {
+            "Sid": "AllowCloudFrontServicePrincipal",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "cloudfront.amazonaws.com"
+            },
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::wanderways-neel/*",
+            "Condition": {
+                "ArnLike": {
+                    "AWS:SourceArn": [
+                        "arn:aws:cloudfront::573412181727:distribution/EDZA7NY89CHTV",
+                        "arn:aws:cloudfront::573412181727:distribution/E24VSU5EG5MLLH",
+                        "arn:aws:cloudfront::573412181727:distribution/E2E3FCNCGVM1WT",
+                        "arn:aws:cloudfront::573412181727:distribution/E1Q6U64QKEX64C"
+                    ]
+                }
+            }
+        }
+    ]
+}
